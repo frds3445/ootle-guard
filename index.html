@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tari Universe &amp; OotleGuard · L1 Proof of Work to The Ootle L2 Security Workbench</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=7" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
+</head>
+<body>
+  <canvas id="canvas-gap-wallpaper" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <!-- Topbar Full-Bleed: 1 Solid CTA + Clean Text Links -->
+    <header class="topbar">
+      <div class="viewport-pad topbar-inner">
+        <div class="brand-cluster">
+          <div class="brand-emblem">T·O</div>
+          <div>
+            <span class="brand-title">Tari Universe</span>
+            <span class="brand-slash">/</span>
+            <span class="brand-title">OotleGuard L2</span>
+          </div>
+        </div>
+
+        <div class="center-pill">The Ootle L2 Mainnet is live · Builder Contests open</div>
+
+        <div class="topbar-right">
+          <span class="tech-indicator">
+            <span class="dot-6 dot-emerald"></span>
+            <span id="live-indexer-badge" class="figures">597 active nodes · Block #398,667</span>
+          </span>
+          <a href="https://github.com/frds3445/ootle-guard" target="_blank" rel="noopener" class="text-link">GitHub</a>
+          <a href="#hardware-console" class="text-link">Download</a>
+          <a href="#ootleguard-workbench" class="btn btn-solid" data-turbo-trigger>Open Console</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="viewport-pad">
+      <!-- Fold 1: Asymmetric Full-Viewport Hero (12 Columns) -->
+      <section class="hero-grid">
+        <div class="hero-col-left">
+          <h1 class="hero-display">
+            Turn your computer into <span class="highlight-crimson">verifiable network power.</span>
+          </h1>
+          <p class="hero-lead">
+            Mine Minotari (XTM) via Layer 1 Proof of Work and redeem 1:1 into The Ootle Layer 2 for default-confidential smart contracts. OotleGuard protects every L2 substate transaction with a pre-flight manifest firewall, live Mainnet WASM V2 ABI inspection, and a circuit-breaker treasury vault.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#ootleguard-workbench" class="btn btn-solid" data-turbo-trigger>Launch OotleGuard</a>
+            <button type="button" id="btn-hero-abi" class="btn" data-turbo-trigger>Explore ABI Inspector</button>
+            <a href="https://github.com/frds3445/ootle-guard" target="_blank" rel="noopener" class="text-link">Source Code (MIT)</a>
+          </div>
+          <div class="hero-spec-strip">
+            <div class="hero-spec-cell">
+              <div class="metric-caption">Mainnet Consensus</div>
+              <div id="live-epoch-stat" class="metric-figure">Epoch #39,788</div>
+            </div>
+            <div class="hero-spec-cell">
+              <div class="metric-caption">L1 Tip Height</div>
+              <div id="live-height-stat" class="metric-figure">Block #398,667</div>
+            </div>
+            <div class="hero-spec-cell">
+              <div class="metric-caption">Rust Vault Suite</div>
+              <div class="metric-figure text-safe">6 / 6 Passed</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-col-right">
+          <canvas id="canvas-block-forge" class="forge-canvas-stage" aria-label="3D Dot-Matrix Cryptographic Block Forge"></canvas>
+          <div class="glass-surface floating-block-capsule" data-ui-card>
+            <div class="figures" style="font-weight: 800; font-size: 0.94rem;">
+              Block #398,667 solving in real time
+            </div>
+            <div class="capsule-metrics">
+              <span>Reward <strong style="color: var(--accent-crimson);">9,828 XTM</strong></span>
+              <span>Timer <strong id="block-solve-timer">05:53</strong></span>
+              <span>Tip <strong id="live-hash-stat">22874ad343f7...</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fold 2: Real WebGL Cobe Globe (597 Active Nodes) & Continuous Divide-X L1/L2 Bridge -->
+      <section class="section-grid-12">
+        <div class="glass-surface panel-pad col-span-5" data-ui-card>
+          <div class="panel-head">
+            <h2 class="section-title">597 Active Nodes · Global Validator Mesh</h2>
+            <span class="tech-indicator"><span class="dot-6 dot-emerald"></span>Mesh Online</span>
+          </div>
+          <div class="globe-split-layout">
+            <div class="cobe-wrap">
+              <canvas id="canvas-node-globe" class="cobe-canvas" width="540" height="540" aria-label="Interactive WebGL Continental Globe of 597 Active Tari Nodes"></canvas>
+            </div>
+            <div class="globe-region-list">
+              <div class="region-row">
+                <span class="tech-indicator"><span class="dot-6 dot-crimson"></span>North America</span>
+                <strong class="figures">184 nodes</strong>
+              </div>
+              <div class="region-row">
+                <span class="tech-indicator"><span class="dot-6 dot-crimson"></span>Europe &amp; UK</span>
+                <strong class="figures">172 nodes</strong>
+              </div>
+              <div class="region-row">
+                <span class="tech-indicator"><span class="dot-6 dot-crimson"></span>Asia-Pacific</span>
+                <strong class="figures">148 nodes</strong>
+              </div>
+              <div class="region-row">
+                <span class="tech-indicator"><span class="dot-6 dot-emerald"></span>LATAM &amp; Africa</span>
+                <strong class="figures">93 nodes</strong>
+              </div>
+              <div class="region-row" style="border-bottom: none; padding-bottom: 0;">
+                <span class="small-muted">Quorum BFT Finality</span>
+                <strong class="figures text-safe">99.94% · 42 ms</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-surface panel-pad col-span-7" data-ui-card>
+          <div class="panel-head">
+            <h2 class="section-title">Layer 1 Proof of Work to Layer 2 Confidential Execution</h2>
+            <span class="tech-indicator"><span class="dot-6 dot-crimson"></span>1:1 Redemption Bridge</span>
+          </div>
+
+          <div class="bridge-divide-grid">
+            <div class="bridge-col">
+              <div class="tech-indicator" style="margin-bottom: 0.35rem;">
+                <span class="dot-6 dot-crimson"></span>Layer 1 · Proof of Work (XTM Mining)
+              </div>
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.4rem;">ASIC-Resistant Base Consensus</h3>
+              <p class="small-muted">
+                Tari Universe turns consumer machines into Layer 1 block producers solving block #398,667 (9,828 XTM reward). Operators burn L1 XTM to produce a verifiable Merkle burn commitment.
+              </p>
+            </div>
+
+            <div class="bridge-bus">
+              <span>1:1 BURN</span>
+              <div class="bus-dots"></div>
+              <span>CLAIM_BURN</span>
+            </div>
+
+            <div class="bridge-col-right">
+              <div class="tech-indicator" style="margin-bottom: 0.35rem;">
+                <span class="dot-6 dot-emerald"></span>Layer 2 · The Ootle (Confidential Substates)
+              </div>
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.4rem;">Default-Confidential Smart Contracts</h3>
+              <p class="small-muted">
+                Substates execute WASM templates with Pedersen commitments and stealth outputs. OotleGuard enforces pre-flight fee verification, +5 epoch time-locks, and anomaly circuit-breakers.
+              </p>
+            </div>
+          </div>
+
+          <div class="investors-strip">
+            <span class="small-muted" style="font-weight: 700;">Institutional Backing</span>
+            <div class="investor-names">
+              <span>Blockchain Capital</span>
+              <span>Pantera</span>
+              <span>Redpoint</span>
+              <span>Trinity</span>
+              <span>Slow Ventures</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fold 3: Unified Tabbed Workbench (Left 8 Cols Active Tool | Right 4 Cols Persistent SHA-256 Receipt) -->
+      <section id="ootleguard-workbench" class="glass-surface workbench-shell" data-ui-card>
+        <!-- Workbench Top Header -->
+        <div class="workbench-topbar">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem;">
+            <h2 class="section-title">OotleGuard Security Workbench</h2>
+            <div class="segmented-control" role="tablist">
+              <button type="button" class="active" data-wb-tab="firewall">Pre-Flight Firewall</button>
+              <button type="button" data-wb-tab="vault">Treasury Vault</button>
+              <button type="button" data-wb-tab="inspector">WASM &amp; CBOR Inspector</button>
+              <button type="button" data-wb-tab="wallet">Wallet Discovery</button>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <span id="wb-guard-indicator" class="tech-indicator">
+              <span id="wb-guard-dot" class="dot-6 dot-emerald"></span>
+              <span id="wb-guard-text">Circuit-Breaker Armed</span>
+            </span>
+            <div class="segmented-control">
+              <button type="button" class="active" data-network="mainnet">Mainnet</button>
+              <button type="button" data-network="esmeralda">Esmeralda</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scenario Preset Bar -->
+        <div class="workbench-preset-bar">
+          <span class="small-muted" style="font-weight: 700;">Simulation Presets</span>
+          <div class="preset-chips">
+            <button type="button" class="preset-chip active" data-scenario="safe_stealth" data-turbo-trigger>Safe Stealth Settlement</button>
+            <button type="button" class="preset-chip" data-scenario="timelock_high_value" data-turbo-trigger>High-Value Time-Lock (+5 Epochs)</button>
+            <button type="button" class="preset-chip" data-scenario="circuit_breaker_drain" data-turbo-trigger>Anomalous Drain Freeze (&gt;2x Limit)</button>
+            <button type="button" class="preset-chip" data-scenario="fee_exhaust_trap" data-turbo-trigger>Under-Metered Fee Trap</button>
+            <button type="button" class="preset-chip" data-scenario="privacy_leak_burn" data-turbo-trigger>L1 Burn Claim Linkage</button>
+          </div>
+        </div>
+
+        <!-- Workbench Balanced 2-Column Body -->
+        <div class="workbench-body">
+          <!-- Left Stage (8 Cols): Renders ONLY the Active Tab -->
+          <div class="workbench-stage-left">
+            <!-- Tab 1: Pre-Flight Firewall -->
+            <div id="tab-firewall" class="tab-pane active">
+              <div class="panel-head">
+                <h3 class="section-title">Transaction Manifest &amp; Fee-Intent Firewall</h3>
+                <div style="display: flex; gap: 0.5rem;">
+                  <button type="button" id="btn-analyze" class="btn">Verify Pre-Flight</button>
+                  <button type="button" id="btn-execute-vault" class="btn btn-solid" data-turbo-trigger>Simulate on Vault</button>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="input-amount">Transfer Amount (TARI)</label>
+                  <input type="number" id="input-amount" value="6000" min="1" />
+                </div>
+                <div class="field-group">
+                  <label for="input-fee">Declared Fee Intent (max_fee uTARI)</label>
+                  <input type="number" id="input-fee" value="1350" min="0" />
+                </div>
+                <div class="field-group full">
+                  <label for="input-recipient">Recipient Ootle Address</label>
+                  <input type="text" id="input-recipient" value="otl_main_19k4x7v2m8q0p3w5n6r8t2y4u7i9o0p2a4s6d8f" />
+                </div>
+                <div class="field-group full">
+                  <label for="input-template">Target WASM Template Address</label>
+                  <select id="input-template"></select>
+                </div>
+                <div class="field-group full">
+                  <div class="checkbox-inline">
+                    <input type="checkbox" id="input-stealth" checked />
+                    <label for="input-stealth">Shield transfer via Pedersen Confidential Commitment &amp; One-Time Stealth Output</label>
+                  </div>
+                </div>
+                <div class="field-group full">
+                  <label for="input-manifest">Tari Ootle Transaction Manifest Instructions</label>
+                  <textarea id="input-manifest" spellcheck="false"></textarea>
+                </div>
+              </div>
+
+              <div class="divide-metrics-strip">
+                <div class="divide-metric-cell">
+                  <div class="metric-caption">Declared Fee Intent</div>
+                  <div id="metric-declared-fee" class="metric-figure">1,350 uTARI</div>
+                </div>
+                <div class="divide-metric-cell">
+                  <div class="metric-caption">Estimated Execution Weight</div>
+                  <div id="metric-required-fee" class="metric-figure">1,185 uTARI</div>
+                </div>
+                <div class="divide-metric-cell">
+                  <div class="metric-caption">Fee Safety Headroom</div>
+                  <div id="metric-headroom" class="metric-figure text-safe">+165 uTARI</div>
+                </div>
+              </div>
+
+              <div id="findings-list"></div>
+            </div>
+
+            <!-- Tab 2: Treasury Vault -->
+            <div id="tab-vault" class="tab-pane">
+              <div class="panel-head">
+                <div>
+                  <h3 class="section-title">OotleGuard Treasury Vault Substate Simulator</h3>
+                  <p class="small-muted mono">contracts/ootle_guard/src/lib.rs · 6/6 Rust Unit Tests Passing</p>
+                </div>
+                <div style="display: flex; gap: 0.45rem;">
+                  <button type="button" id="btn-advance-epoch" class="btn btn-solid" data-turbo-trigger>Advance +5 Epochs</button>
+                  <button type="button" id="btn-toggle-freeze" class="btn">Freeze / Unfreeze</button>
+                  <button type="button" id="btn-reset-vault" class="btn">Reset</button>
+                </div>
+              </div>
+
+              <div class="divide-metrics-strip">
+                <div class="divide-metric-cell">
+                  <div class="metric-caption">Consensus Epoch</div>
+                  <div id="vault-epoch" class="metric-figure">Epoch #39,788</div>
+                </div>
+                <div class="divide-metric-cell">
+                  <div class="metric-caption">Active Vault Balance</div>
+                  <div id="vault-balance" class="metric-figure">100,000 TARI</div>
+                </div>
+                <div class="divide-metric-cell">
+                  <div class="metric-caption">Time-Locked Reserved</div>
+                  <div id="vault-reserved" class="metric-figure">0 TARI</div>
+                </div>
+              </div>
+
+              <div style="margin-bottom: 1.25rem;">
+                <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                  <span class="metric-caption">Per-Epoch Outflow Quota (Immediate &le; 10,000 TARI · Auto-Freeze &gt; 20,000 TARI)</span>
+                  <span id="vault-epoch-usage" class="figures" style="font-size: 0.84rem; font-weight: 700;">0 / 25,000 TARI</span>
+                </div>
+                <div class="progress-track">
+                  <div id="vault-epoch-bar" class="progress-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div style="margin-bottom: 1.25rem;">
+                <h4 style="font-size: 0.9rem; font-weight: 800; margin-bottom: 0.4rem;">Time-Locked Withdrawal Queue (+5 Epochs / Guardian Clawback)</h4>
+                <div id="timelock-queue"></div>
+              </div>
+
+              <div>
+                <h4 style="font-size: 0.9rem; font-weight: 800; margin-bottom: 0.4rem;">Component Substate Audit Ledger</h4>
+                <div id="vault-event-log" class="log-stream"></div>
+              </div>
+            </div>
+
+            <!-- Tab 3: WASM & CBOR Inspector -->
+            <div id="tab-inspector" class="tab-pane">
+              <div class="panel-head">
+                <div>
+                  <h3 class="section-title">Live Mainnet WASM V2 ABI &amp; Substate CBOR Inspector</h3>
+                  <p id="abi-inspector-status" class="small-muted mono">Queries https://indexer-b.ootle.tari.com/templates/&lt;hash&gt; live</p>
+                </div>
+              </div>
+
+              <div class="preset-chips" style="margin-bottom: 0.85rem;">
+                <button type="button" class="preset-chip" data-live-template="template_65d9bbc931d306d2de9b235d7a0272f0dae05d061ed38f3c09467b972289b455">SignalDesk</button>
+                <button type="button" class="preset-chip" data-live-template="template_84f1d72f8b9e38d104e639de9fcce8d6f71098daa825c56ea0b2772d35f60580">Semvi</button>
+                <button type="button" class="preset-chip" data-live-template="template_6494a4fe7ea2de9276aada3b77086dfc14242fe4b96629a694745b24e49fb2d2">OotleSplit</button>
+                <button type="button" class="preset-chip" data-live-template="template_54d64fdd5af8a40fe9331611e1f37f473c1bf670f32523e2b093d704e76e3983">SteadyPayroll</button>
+                <button type="button" class="preset-chip" data-live-template="template_4e58dcb438e1d69b99b6991d61f33cd26bd9866c59cdf86ef23e9f493f170f49">SignalForecasts</button>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem; margin-bottom: 0.9rem;">
+                <input type="text" id="input-live-template" style="flex: 1;" value="template_65d9bbc931d306d2de9b235d7a0272f0dae05d061ed38f3c09467b972289b455" />
+                <button type="button" id="btn-fetch-abi" class="btn btn-solid">Fetch Live ABI</button>
+              </div>
+
+              <div style="max-height: 260px; overflow-y: auto; margin-bottom: 1.15rem;">
+                <table class="clean-table">
+                  <thead>
+                    <tr>
+                      <th>Method</th>
+                      <th>Mutability</th>
+                      <th>Arguments</th>
+                      <th>Return</th>
+                      <th>Fund Surface</th>
+                    </tr>
+                  </thead>
+                  <tbody id="abi-functions-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="field-group full">
+                <label for="input-live-substate">Live Component Substate CBOR Decoder (component_&lt;64_hex&gt;)</label>
+                <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
+                  <input type="text" id="input-live-substate" style="flex: 1;" value="component_7642b21d9fbb21239d2307e57f3cf27a5baf80e4ec3874d28e702ac97585d294" />
+                  <button type="button" id="btn-fetch-substate" class="btn">Decode Substate CBOR</button>
+                </div>
+                <div id="substate-inspector-output" class="log-stream" style="margin-top: 0.5rem;">Click "Decode Substate CBOR" to inspect live base64 CBOR substate tokens from the Ootle Indexer.</div>
+              </div>
+            </div>
+
+            <!-- Tab 4: Wallet Discovery & Split Confidentiality Ledger -->
+            <div id="tab-wallet" class="tab-pane">
+              <div class="panel-head">
+                <div>
+                  <h3 class="section-title">Wallet Discovery &amp; On-Chain Confidentiality Matrix</h3>
+                  <p id="sapient-status" class="small-muted mono">Walletless Simulation Active · Sapient window.tari provider ready</p>
+                </div>
+                <button type="button" id="btn-connect-sapient" class="btn btn-solid">Probe Sapient Provider</button>
+              </div>
+
+              <div class="divide-metrics-strip">
+                <div class="divide-metric-cell">
+                  <div class="metric-caption">Sapient Extension</div>
+                  <div id="wallet-provider-stat" class="metric-figure">window.tari Ready</div>
+                </div>
+                <div class="divide-metric-cell">
+                  <div class="metric-caption">Commitment Scheme</div>
+                  <div class="metric-figure">Ristretto255 Pedersen</div>
+                </div>
+                <div class="divide-metric-cell">
+                  <div class="metric-caption">Public Indexer View</div>
+                  <div class="metric-figure">explorer.tari.mw</div>
+                </div>
+              </div>
+
+              <h4 style="font-size: 0.92rem; font-weight: 800; margin-bottom: 0.6rem;">Signer Wallet View vs. Public Indexer Exposure</h4>
+              <div id="privacy-split-list" class="privacy-divide-grid" style="margin-bottom: 1.15rem;"></div>
+
+              <div class="field-group full">
+                <label>Canonical Sapient (window.tari) CBOR-Encoded Transaction Envelope</label>
+                <div id="wallet-cbor-envelope" class="log-stream" style="max-height: 150px; word-break: break-all;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Persistent Inspector (4 Cols): Always Aligned, Zero Empty Gap -->
+          <aside class="workbench-inspector-right">
+            <div>
+              <div class="panel-head">
+                <h3 class="section-title">Cryptographic Pre-Flight Receipt</h3>
+                <button type="button" id="btn-copy-receipt" class="btn-xs">Copy Proof</button>
+              </div>
+
+              <div style="margin-bottom: 1rem;">
+                <div class="metric-caption">Pre-Flight Verdict</div>
+                <div style="margin-top: 0.3rem; display: flex; justify-content: space-between; align-items: center;">
+                  <span id="verdict-indicator" class="tech-indicator">
+                    <span id="verdict-dot" class="dot-6 dot-emerald"></span>
+                    <span id="verdict-title">CLEARED FOR SETTLEMENT</span>
+                  </span>
+                  <span id="verdict-score" class="figures" style="font-size: 0.82rem; font-weight: 700;">Risk 0 / 100</span>
+                </div>
+              </div>
+
+              <div style="border-top: 1px solid var(--line-divider); padding-top: 0.85rem; margin-bottom: 1rem;">
+                <div class="metric-caption">SHA-256 Commitment Digest</div>
+                <div id="receipt-hash" class="mono" style="font-size: 0.75rem; word-break: break-all; color: var(--accent-emerald); margin-top: 0.3rem; font-weight: 600;"></div>
+              </div>
+
+              <div style="border-top: 1px solid var(--line-divider); padding-top: 0.85rem; margin-bottom: 1rem;">
+                <div class="metric-caption">Canonical Attestation Payload</div>
+                <div id="receipt-json" class="mono small-muted" style="font-size: 0.73rem; word-break: break-all; margin-top: 0.35rem; line-height: 1.5;"></div>
+              </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--line-divider); padding-top: 1rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                <span class="metric-caption">Live Vault Protection State</span>
+                <span id="sidebar-vault-status" class="tech-indicator">
+                  <span id="sidebar-vault-dot" class="dot-6 dot-emerald"></span>
+                  <span id="sidebar-vault-label">Operational</span>
+                </span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.78rem; margin-top: 0.35rem;">
+                <span class="small-muted">Active Balance</span>
+                <strong id="sidebar-vault-balance">100,000 TARI</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.78rem; margin-top: 0.25rem;">
+                <span class="small-muted">Epoch Quota Used</span>
+                <strong id="sidebar-vault-quota">0 / 25,000 TARI</strong>
+              </div>
+              <p id="copy-feedback" class="small-muted mono" style="margin-top: 0.65rem;">WebCrypto SHA-256 attestation bound to active manifest.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Fold 4: Continuous Divide-X Hardware Console & Asymmetric Technical FAQ -->
+      <section id="hardware-console" class="glass-surface panel-pad" data-ui-card style="margin-bottom: 2.25rem;">
+        <div class="panel-head">
+          <h2 class="section-title">Tari Universe &amp; Ootle Validator Hardware Specifications</h2>
+          <div class="segmented-control">
+            <button type="button" class="active" data-hw-os="windows">Windows</button>
+            <button type="button" data-hw-os="macos">macOS</button>
+            <button type="button" data-hw-os="validator">Linux Ootle Node</button>
+          </div>
+        </div>
+        <div class="hw-divide-grid">
+          <div class="hw-cell">
+            <div class="metric-caption">Operating System</div>
+            <div id="hw-os-val" class="metric-figure" style="font-size: 0.86rem;">Windows 11 64-bit (22H2+)</div>
+          </div>
+          <div class="hw-cell">
+            <div class="metric-caption">Processor</div>
+            <div id="hw-cpu-val" class="metric-figure" style="font-size: 0.86rem;">8-Core Zen 3 / Core i7 AVX2</div>
+          </div>
+          <div class="hw-cell">
+            <div class="metric-caption">Accelerator / GPU</div>
+            <div id="hw-gpu-val" class="metric-figure" style="font-size: 0.86rem;">6 GB+ VRAM (Vulkan / CUDA)</div>
+          </div>
+          <div class="hw-cell">
+            <div class="metric-caption">System Memory</div>
+            <div id="hw-ram-val" class="metric-figure" style="font-size: 0.86rem;">16 GB DDR4 / DDR5</div>
+          </div>
+          <div class="hw-cell">
+            <div class="metric-caption">Storage</div>
+            <div id="hw-disk-val" class="metric-figure" style="font-size: 0.86rem;">100 GB NVMe SSD</div>
+          </div>
+          <div class="hw-cell">
+            <div class="metric-caption">Network Bandwidth</div>
+            <div id="hw-net-val" class="metric-figure" style="font-size: 0.86rem;">20 Mbps Down / 5 Mbps Up</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-grid-12">
+        <div class="col-span-4">
+          <h2 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em;">
+            Architecture &amp; Security Invariants
+          </h2>
+          <p class="small-muted" style="margin-top: 0.5rem;">
+            Technical specifications on Layer 1 XTM redemption, Pre-Flight Fee-Intent verification, and OotleGuard circuit-breaker enforcement.
+          </p>
+        </div>
+        <div class="glass-surface panel-pad col-span-8" data-ui-card>
+          <details class="faq-item" open>
+            <summary>How does Layer 1 Minotari (XTM) connect to Layer 2 The Ootle?</summary>
+            <p>Miners produce Proof-of-Work blocks on Layer 1 to earn XTM and burn L1 XTM 1:1 into Layer 2 via a cryptographic claim_burn transaction. OotleGuard audits burn claim manifests to prevent unintended address correlation between L1 burn proofs and L2 confidential payouts.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why is Pre-Flight Fee-Intent verification critical on Tari Ootle?</summary>
+            <p>Tari Ootle locks and deducts the validator fee intent prior to executing main manifest instructions. If a manifest under-estimates the execution weight of confidential Pedersen commitment proofs or invokes pay_fee twice, the transaction aborts while still charging the fee pool.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do the +5 Epoch Time-Lock and Circuit-Breaker protect treasury components?</summary>
+            <p>The OotleGuardVault Rust template enforces three tiers: transfers up to 10,000 TARI settle immediately within the 25,000 TARI epoch cap; transfers between 10,001 and 20,000 TARI enter a +5 epoch time-lock queue subject to Guardian Clawback; and any transfer above 20,000 TARI or targeting an unverified template automatically freezes the vault substate.</p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="footer-grid">
+        <div>
+          <div class="brand-title">Tari Universe · OotleGuard</div>
+          <p class="small-muted" style="margin-top: 0.35rem;">Open-source MIT pre-flight security firewall, live WASM V2 ABI inspector, and circuit-breaker vault template for Tari Ootle L2.</p>
+        </div>
+        <div>
+          <div style="font-weight: 700;">Live Endpoints</div>
+          <p class="small-muted mono" style="margin-top: 0.35rem;">Mainnet: indexer-b.ootle.tari.com</p>
+          <p class="small-muted mono">Esmeralda: ootle-indexer-a.tari.com</p>
+        </div>
+        <div>
+          <div style="font-weight: 700;">Smart Contract Suite</div>
+          <p class="small-muted mono" style="margin-top: 0.35rem;">contracts/ootle_guard/src/lib.rs</p>
+          <p class="small-muted mono">6/6 Rust Unit Tests · CodeScene 10.0</p>
+        </div>
+        <div>
+          <div style="font-weight: 700;">Repository &amp; License</div>
+          <p class="small-muted mono" style="margin-top: 0.35rem;">github.com/frds3445/ootle-guard</p>
+          <p class="small-muted mono">MIT License · November 2026 MVP</p>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script type="module" src="./src/ui/app.js?v=7"></script>
+</body>
+</html>

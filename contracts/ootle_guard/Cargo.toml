@@ -1,0 +1,15 @@
+[package]
+name = "ootle_guard"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Circuit-breaker treasury vault, epoch spend limiter, and time-locked transfer guard template for Tari Ootle L2."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+
+[features]
+default = []
