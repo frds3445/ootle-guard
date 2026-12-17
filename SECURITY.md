@@ -12,6 +12,6 @@ Only the current tip of the `main` branch receives security updates.
 
 Do not open public issues for smart-contract accounting invariant breaks, integer overflow in epoch caps, fee-intent bypasses, CBOR length-header truncation bugs, or DOM XSS in the workbench UI.
 
-Send private reports via GitHub Private Vulnerability Reporting or `security@kalopsia.me` with failing test assertions, CBOR hex payloads, or contract call traces.
+Send private reports via GitHub Private Vulnerability Reporting, `frds3445@gmail.com`, or `security@kalopsia.me` with failing test assertions, CBOR hex payloads, or contract call traces.
 
 Initial triage response is sent within 72 hours, followed by patch verification before disclosure.
