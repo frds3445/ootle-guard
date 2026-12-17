@@ -1,6 +1,6 @@
-index.html linguist-documentation=true
-styles.css linguist-documentation=true
-src/ui/** linguist-documentation=true
-src/engine/presets.js linguist-documentation=true
-src/engine/indexer_live.js linguist-documentation=true
-tests/** linguist-vendored=true
+index.html linguist-documentation
+styles.css linguist-documentation
+src/ui/* linguist-documentation
+src/engine/presets.js linguist-documentation
+src/engine/indexer_live.js linguist-documentation
+tests/* linguist-vendored
