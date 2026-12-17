@@ -1,6 +1,5 @@
-// Frontend controller orchestrating the Unified Tabbed OotleGuard Workbench,
-// 3D Dot-Matrix Block Forge, WebGL Cobe Continental Globe, Gap-Aware Hash Stream
-// Wallpaper, Live Mainnet WASM V2 ABI Inspector, and Treasury Vault Simulator.
+// Frontend controller orchestrating the OotleGuard Workbench, chiaroscuro 3D canvases,
+// live Mainnet WASM V2 ABI Inspector, and Treasury Vault Simulator.
 
 import { analyzeManifest, buildAuditReceipt } from "../engine/analyzer.js";
 import { buildOotleTransactionPayload } from "../engine/cbor_codec.js";
@@ -89,12 +88,23 @@ function populateTemplateSelector() {
   const select = document.getElementById("input-template");
   if (!select) return;
   const options = VERIFIED_MAINNET_TEMPLATES.map(
-    (tpl) => `<option value="${tpl.address}">${tpl.name} (${shortHash(tpl.address)})</option>`
+    (tpl) => `<option value="${escapeHtml(tpl.address)}">${escapeHtml(tpl.name)} (${escapeHtml(shortHash(tpl.address))})</option>`
   );
   options.push(
     `<option value="template_deafbeef000000000000000000000000000000000000000000000000unverified">Unverified External WASM (template_deafbeef...)</option>`
   );
   select.innerHTML = options.join("");
+}
+
+const WORKBENCH_TABS = ["firewall", "vault", "inspector", "wallet"];
+const FORM_CONTROL_TAGS = new Set(["INPUT", "TEXTAREA", "SELECT"]);
+
+function handleWorkbenchKey(ev) {
+  const tag = ev.target?.tagName || "";
+  if (FORM_CONTROL_TAGS.has(tag)) return;
+  const idx = Number.parseInt(ev.key, 10) - 1;
+  const targetTab = WORKBENCH_TABS[idx];
+  if (targetTab) switchWorkbenchTab(targetTab);
 }
 
 function bindWorkbenchTabs() {
@@ -105,6 +115,7 @@ function bindWorkbenchTabs() {
     switchWorkbenchTab("inspector");
     document.getElementById("ootleguard-workbench")?.scrollIntoView({ behavior: "smooth" });
   });
+  window.addEventListener("keydown", handleWorkbenchKey);
 }
 
 function switchWorkbenchTab(tabId) {
@@ -304,7 +315,7 @@ async function refreshLiveNetworkTelemetry() {
   const stats = await fetchLiveEpochStats(appState.activeNetwork);
   setText(
     "live-indexer-badge",
-    `597 active nodes · Block #${stats.currentBlockHeight.toLocaleString("en-US")}`
+    `597 active nodes | Block #${stats.currentBlockHeight.toLocaleString("en-US")}`
   );
   setText("live-epoch-stat", `Epoch #${stats.currentEpoch.toLocaleString("en-US")}`);
   setText("live-height-stat", `Block #${stats.currentBlockHeight.toLocaleString("en-US")}`);
@@ -324,7 +335,7 @@ async function inspectLiveMainnetTemplate(templateAddr) {
 function renderLiveAbiReport(report) {
   setText(
     "abi-inspector-status",
-    `Live Mainnet ABI: ${report.templateName} (${report.audit.totalFunctions} fns · ${report.audit.mutatingCount} &mut self · ${report.audit.readOnlyCount} &self · ${report.audit.fundMovingCount} fund-moving)`
+    `Live Mainnet ABI: ${report.templateName} (${report.audit.totalFunctions} fns | ${report.audit.mutatingCount} &mut self | ${report.audit.readOnlyCount} &self | ${report.audit.fundMovingCount} fund-moving)`
   );
   const tbody = document.getElementById("abi-functions-tbody");
   if (!tbody) return;
@@ -386,7 +397,7 @@ function renderFindingsList(findings) {
       return `
       <div class="finding-row">
         <div class="finding-head">
-          <span class="tech-indicator"><span class="dot-6 ${dotClass}"></span>${item.severity} · ${item.code}</span>
+          <span class="tech-indicator"><span class="dot-6 ${dotClass}"></span>${escapeHtml(item.severity)} | ${escapeHtml(item.code)}</span>
           <strong>${escapeHtml(item.title)}</strong>
         </div>
         <p class="small-muted">${escapeHtml(item.detail)}</p>
@@ -471,16 +482,17 @@ function renderTimelockQueue(snap) {
 function formatTicketHtml(ticket, snap) {
   const isQueued = ticket.status === "QUEUED";
   const isMatured = snap.currentEpoch >= ticket.executableAtEpoch;
-  const finalizeBtn = isQueued && isMatured ? `<button class="btn-xs" data-finalize="${ticket.id}">Finalize Release</button>` : "";
-  const cancelBtn = isQueued ? `<button class="btn-xs" data-cancel="${ticket.id}">Guardian Clawback</button>` : "";
+  const safeId = escapeHtml(ticket.id);
+  const finalizeBtn = isQueued && isMatured ? `<button class="btn-xs" data-finalize="${safeId}">Finalize Release</button>` : "";
+  const cancelBtn = isQueued ? `<button class="btn-xs" data-cancel="${safeId}">Guardian Clawback</button>` : "";
   return `
     <div class="ticket-row">
       <div>
-        <strong>Ticket #${ticket.id} · ${ticket.amount.toLocaleString("en-US")} TARI</strong>
-        <div class="mono small-muted">To: ${escapeHtml(shortHash(ticket.recipient))} · Unlocks @ Epoch #${ticket.executableAtEpoch}</div>
+        <strong>Ticket #${safeId} | ${ticket.amount.toLocaleString("en-US")} TARI</strong>
+        <div class="mono small-muted">To: ${escapeHtml(shortHash(ticket.recipient))} | Unlocks @ Epoch #${escapeHtml(ticket.executableAtEpoch)}</div>
       </div>
       <div style="display: flex; align-items: center; gap: 0.45rem;">
-        <span class="tech-indicator"><span class="dot-6 ${isQueued ? "dot-amber" : "dot-emerald"}"></span>${ticket.status}</span>
+        <span class="tech-indicator"><span class="dot-6 ${isQueued ? "dot-amber" : "dot-emerald"}"></span>${escapeHtml(ticket.status)}</span>
         ${finalizeBtn}
         ${cancelBtn}
       </div>
@@ -509,7 +521,7 @@ function renderEventLog(events) {
     .map(
       (ev) => `
       <div class="log-entry">
-        <span class="log-meta">[Epoch #${ev.epoch} · ${ev.type}]</span>
+        <span class="log-meta">[Epoch #${escapeHtml(ev.epoch)} | ${escapeHtml(ev.type)}]</span>
         <span>${escapeHtml(ev.summary)}</span>
       </div>`
     )
@@ -532,7 +544,7 @@ async function connectSapientWallet() {
       // Extension locked
     }
   }
-  setText("sapient-status", "Walletless Simulation Active · Sapient window.tari ready");
+  setText("sapient-status", "Walletless Simulation Active | Sapient window.tari ready");
 }
 
 function shortHash(text) {
@@ -562,7 +574,8 @@ function escapeHtml(text) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 if (typeof window !== "undefined") {

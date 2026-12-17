@@ -78,6 +78,9 @@ function readAdditionalValue(cursor, info) {
   for (let i = 0; i < count; i++) {
     val = val * 256 + cursor.bytes[cursor.offset++];
   }
+  if (!Number.isSafeInteger(val)) {
+    throw new RangeError("CBOR integer exceeds JavaScript MAX_SAFE_INTEGER");
+  }
   return val;
 }
 
@@ -231,9 +234,16 @@ export function encodeCborUint(value) {
   );
 }
 
+function encodeCborLengthHeader(majorMask, len) {
+  if (len < 24) return [majorMask | len];
+  if (len < 256) return [majorMask | 24, len];
+  if (len < 65536) return [majorMask | 25, (len >> 8) & 0xff, len & 0xff];
+  return [majorMask | 26, (len >>> 24) & 0xff, (len >>> 16) & 0xff, (len >>> 8) & 0xff, len & 0xff];
+}
+
 export function encodeCborString(text) {
   const utf8 = new TextEncoder().encode(String(text));
-  const prefix = utf8.length < 24 ? [0x60 | utf8.length] : [0x78, utf8.length & 0xff];
+  const prefix = encodeCborLengthHeader(0x60, utf8.length);
   const out = new Uint8Array(prefix.length + utf8.length);
   out.set(prefix, 0);
   out.set(utf8, prefix.length);

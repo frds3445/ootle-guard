@@ -7,10 +7,12 @@ import { analyzeManifest, buildAuditReceipt } from "../src/engine/analyzer.js";
 import {
   buildOotleTransactionPayload,
   decodeBase64CborSubstate,
+  encodeCborString,
   encodeCborUint,
 } from "../src/engine/cbor_codec.js";
 import {
   auditTemplateAbiFunctions,
+  fetchLiveTemplateAbi,
 } from "../src/engine/indexer_live.js";
 import { MANIFEST_SCENARIOS } from "../src/engine/presets.js";
 import { OotleGuardSimulator } from "../src/engine/simulator.js";
@@ -18,7 +20,7 @@ import { OotleGuardSimulator } from "../src/engine/simulator.js";
 async function runTestSuite() {
   verifySafeStealthScenario();
   verifyFeeExhaustTrapScenario();
-  verifyLiveTemplateAbiAuditor();
+  await verifyLiveTemplateAbiAuditor();
   await verifyVaultTimelockAndCircuitBreaker();
   console.log("ALL_OOTLE_GUARD_V2_TESTS_PASSED");
 }
@@ -57,7 +59,7 @@ function verifyFeeExhaustTrapScenario() {
   assert.ok(result.findings.some((f) => f.code === "OG-103"));
 }
 
-function verifyLiveTemplateAbiAuditor() {
+async function verifyLiveTemplateAbiAuditor() {
   const sampleFunctions = [
     {
       name: "open_desk",
@@ -103,6 +105,15 @@ function verifyLiveTemplateAbiAuditor() {
     stealthMode: true,
   });
   assert.equal(txEnvelope.fee_instructions[0].CallMethod.args[0].Literal, encodeCborUint(1350));
+
+  // Verify RFC 8949 major-type-3 string encoding above 255 bytes uses 2-byte length header 0x79
+  const longPayload = "t".repeat(300);
+  const encodedLong = encodeCborString(longPayload);
+  assert.ok(encodedLong.startsWith("79012c"));
+
+  // Verify live indexer helper rejects path-traversal and non-template identifiers before fetching
+  const rejected = await fetchLiveTemplateAbi("mainnet", "../etc/passwd");
+  assert.equal(rejected.ok, false);
 }
 
 async function verifyVaultTimelockAndCircuitBreaker() {

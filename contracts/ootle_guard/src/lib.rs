@@ -7,6 +7,9 @@
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
+pub mod sha256;
+pub use sha256::{format_hex_digest, sha256_digest, LengthPrefixedBuffer};
+
 const TICKET_DOMAIN_TAG: &[u8] = b"tari.ootle.guard.ticket.v1";
 
 /// Operational policy governing vault outflows across Tari Ootle consensus epochs.
@@ -114,33 +117,15 @@ pub struct OotleGuardVault {
     pub queue: BTreeMap<u64, TimelockedWithdrawal>,
 }
 
-/// Computes a deterministic domain-separated 256-bit commitment digest over a time-locked withdrawal ticket.
+/// Computes a deterministic FIPS 180-4 SHA-256 commitment over a time-locked withdrawal ticket.
 pub fn compute_ticket_commitment(ticket_id: u64, intent: &TransferIntent) -> String {
-    let mut state: [u64; 4] = [
-        0x6a09e667f3bcc908,
-        0xbb67ae8584caa73b,
-        0x3c6ef372fe94f82b,
-        0xa54ff53a5f1d36f1,
-    ];
-    absorb_bytes(&mut state, TICKET_DOMAIN_TAG);
-    absorb_bytes(&mut state, &ticket_id.to_le_bytes());
-    absorb_bytes(&mut state, intent.recipient_address.as_bytes());
-    absorb_bytes(&mut state, &intent.amount.to_le_bytes());
-    absorb_bytes(&mut state, &intent.current_epoch.to_le_bytes());
-    format!(
-        "{:016x}{:016x}{:016x}{:016x}",
-        state[0], state[1], state[2], state[3]
-    )
-}
-
-fn absorb_bytes(state: &mut [u64; 4], data: &[u8]) {
-    for (idx, &byte) in data.iter().enumerate() {
-        let lane = idx & 3;
-        state[lane] = state[lane]
-            .wrapping_mul(0x100000001b3)
-            .wrapping_add(u64::from(byte) ^ 0x9e3779b97f4a7c15);
-        state[(lane + 1) & 3] ^= state[lane].rotate_left(19);
-    }
+    let mut preimage = LengthPrefixedBuffer::new();
+    preimage.append_field(TICKET_DOMAIN_TAG);
+    preimage.append_field(&ticket_id.to_le_bytes());
+    preimage.append_field(intent.recipient_address.as_bytes());
+    preimage.append_field(&intent.amount.to_le_bytes());
+    preimage.append_field(&intent.current_epoch.to_le_bytes());
+    preimage.into_hex_digest()
 }
 
 impl OotleGuardVault {
@@ -572,5 +557,17 @@ mod tests {
             }
         );
         assert_eq!(vault.cumulative_fees_paid, 1_305);
+    }
+
+    #[test]
+    fn sha256_matches_nist_fips_180_4_vectors() {
+        assert_eq!(
+            format_hex_digest(&sha256_digest(b"")),
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        );
+        assert_eq!(
+            format_hex_digest(&sha256_digest(b"abc")),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
     }
 }

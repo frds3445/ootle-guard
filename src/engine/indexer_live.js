@@ -79,11 +79,16 @@ export async function fetchLiveEpochStats(networkId = "mainnet") {
   };
 }
 
+const TEMPLATE_HEX_RE = /^[0-9a-fA-F]{8,64}$/;
+
 /**
  * Fetches and audits the live WASM Template V2 ABI definition directly from the Tari Ootle Indexer.
  */
 export async function fetchLiveTemplateAbi(networkId, templateAddress) {
   const cleanHex = String(templateAddress).replace(/^template_/, "").trim();
+  if (!TEMPLATE_HEX_RE.test(cleanHex)) {
+    return { ok: false, error: "Invalid template hash format (expected 8 to 64 hex characters)." };
+  }
   const hit = await fetchIndexerJson(networkId, `templates/${cleanHex}`);
   const v2 = hit?.payload?.definition?.V2;
   if (!v2) {
@@ -153,7 +158,10 @@ export async function fetchLiveSubstate(networkId, substateAddress) {
   if (!hit) {
     return { ok: false, error: `Substate ${cleanAddr.slice(0, 22)}... not found on ${networkId} indexer.` };
   }
-  const rawB64 = String(hit.payload?.state?.up?.substate);
+  const rawB64 = hit.payload?.state?.up?.substate;
+  if (typeof rawB64 !== "string" || rawB64.length === 0) {
+    return { ok: false, error: `Indexer response for ${cleanAddr.slice(0, 22)}... contained no encoded CBOR substate.` };
+  }
   const cborReport = decodeBase64CborSubstate(rawB64);
   return {
     ok: true,
