@@ -23,7 +23,7 @@ cargo test --manifest-path contracts/ootle_guard/Cargo.toml
 node tests/verify_engine.mjs
 ```
 
-`contracts/ootle_guard` runs 8 Rust unit tests covering immediate limit execution, domain-separated SHA-256 NIST vectors, matured time-lock settlement, anomaly circuit-breaker freeze, epoch rollover quota resets, allowlist / unfreeze access control, and two-phase fee-intent burn/settlement. `tests/verify_engine.mjs` validates manifest risk rules, >255-byte CBOR `0x79` framing, path-traversal rejection in `fetchLiveTemplateAbi`, and treasury queue state transitions.
+The core Rust workspace ([`contracts/ootle_guard`](contracts/ootle_guard/Cargo.toml)) runs 8 unit tests covering immediate limit execution, domain-separated SHA-256 NIST vectors, matured time-lock settlement, anomaly circuit-breaker freeze, epoch rollover quota resets, allowlist / unfreeze access control, and two-phase fee-intent burn/settlement. `tests/verify_engine.mjs` validates manifest risk rules, >255-byte CBOR `0x79` framing, path-traversal rejection in `fetchLiveTemplateAbi`, and treasury queue state transitions.
 
 ## Operational Boundaries and Non-Goals
 
